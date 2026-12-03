@@ -127,6 +127,12 @@
   ],
   "allowedDependencies": [
     {
+      "group": "org.hibernate.accessor",
+      "artifact": "hibernate-accessor",
+      "version": "0.1.0",
+      "reason": "Effective POM declares Apache License Version 2.0 with the URL http://www.apache.org/licenses/"
+    },
+    {
       "group": "com.microsoft.azure",
       "artifact": "msal4j",
       "version": "1.26.0",

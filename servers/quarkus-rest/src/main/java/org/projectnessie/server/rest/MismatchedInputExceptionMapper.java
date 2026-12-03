@@ -15,12 +15,12 @@
  */
 package org.projectnessie.server.rest;
 
-import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 import org.projectnessie.error.ErrorCode;
 import org.projectnessie.services.rest.exceptions.BaseExceptionMapper;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 /**
  * "Special" implementation for {@link MismatchedInputException}s that represent bad input

@@ -15,13 +15,11 @@
  */
 package org.projectnessie.events.ri.messaging.nats.json;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkiverse.reactive.messaging.nats.jetstream.client.message.Serializer;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Alternative;
-import java.io.IOException;
 import org.projectnessie.model.ser.Views;
+import tools.jackson.databind.ObjectMapper;
 
 // This type does effectively the same thing as the old ViewAwareJsonPayloadMapper.
 @ApplicationScoped
@@ -36,27 +34,19 @@ public class ViewAwareSerializer implements Serializer {
 
   @Override
   public <T> byte[] toBytes(T payload) {
-    try {
-      if (payload == null) {
-        return new byte[0];
-      } else if (payload instanceof byte[] bb) {
-        return bb;
-      } else {
-        assert objectMapper != null;
-        return objectMapper.writerWithView(Views.V2.class).writeValueAsBytes(payload);
-      }
-    } catch (JsonProcessingException e) {
-      throw new RuntimeException(e);
+    if (payload == null) {
+      return new byte[0];
+    } else if (payload instanceof byte[] bb) {
+      return bb;
+    } else {
+      assert objectMapper != null;
+      return objectMapper.writerWithView(Views.V2.class).writeValueAsBytes(payload);
     }
   }
 
   @Override
   public <T> T readValue(byte[] data, Class<T> type) {
-    try {
-      assert objectMapper != null;
-      return objectMapper.readerWithView(Views.V2.class).readValue(data, type);
-    } catch (IOException e) {
-      throw new RuntimeException(e);
-    }
+    assert objectMapper != null;
+    return objectMapper.readerWithView(Views.V2.class).forType(type).readValue(data);
   }
 }

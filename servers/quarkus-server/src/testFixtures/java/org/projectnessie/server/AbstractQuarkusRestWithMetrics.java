@@ -69,7 +69,7 @@ public abstract class AbstractQuarkusRestWithMetrics extends AbstractQuarkusRest
     soft.assertThat(body).contains("nessie_versionstore_request_seconds_count");
     soft.assertThat(body).contains("nessie_versionstore_request_seconds_sum");
     soft.assertThat(body).contains("http_server_connections_seconds_max");
-    soft.assertThat(body).contains("http_server_connections_seconds_active_count");
+    soft.assertThat(body).contains("http_server_connections_seconds_count");
   }
 
   protected String getApplicationLabel() {

@@ -28,7 +28,9 @@ dependencies {
 
   compileOnly(libs.microprofile.openapi)
 
-  compileOnly("io.quarkus:quarkus-arc:${libs.versions.quarkus.get()}")
+  // Only for @IfBuildProfile, which keeps the mock's JAX-RS resources out of Quarkus applications.
+  // Quarkus 4 artifacts require Java 21, this module must stay on Java 17.
+  compileOnly(libs.quarkus.arc.java17)
 
   implementation(platform(libs.jersey.bom))
   implementation("org.glassfish.jersey.core:jersey-server")

@@ -8,13 +8,33 @@ as necessary. Empty sections will not end in the release notes.
 
 ### Highlights
 
+- Nessie server and admin tool are now built on Quarkus 4.
+
 ### Upgrade notes
+
+- Quarkus 4 removed a number of configuration properties that were deprecated in Quarkus 3, for
+  example `quarkus.log.console.enable` and `quarkus.log.file.enable` (use `.enabled` instead).
+  Removed properties are ignored and reported as unused at startup. Review custom Quarkus
+  configuration against the [Quarkus 4.0 migration guide](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0).
+  The Nessie Helm chart already uses the new property names.
+- Nessie keeps its OpenTelemetry defaults: traces are exported using the OTLP gRPC protocol, and
+  metrics and logs are not exported via OpenTelemetry. Quarkus 4 itself defaults to the
+  `http/protobuf` protocol (port 4318) and enables metrics and logs export.
 
 ### Breaking changes
 
 - Java 21 is now required for all Nessie artifacts except the client-facing ones (`nessie-client`,
   `nessie-model` and `nessie-client-testextension`), which still support Java 17. This includes the
   Nessie CLI and GC tool jars.
+- Metrics: the Prometheus client was updated to version 1.x, which changes the names of some metrics,
+  for example `jvm_info_total` is now `jvm_total` and `http_server_connections_seconds_active_count` is
+  now `http_server_connections_seconds_count`. Dashboards and alerts may need to be adjusted.
+- OpenTelemetry: some span attributes follow newer semantic conventions, for example `rpc.system`
+  is now `rpc.system.name` and `enduser.role` is now `user.roles`.
+- Configuration: in values that contain `${...}` expressions, backslashes are now interpreted in the
+  whole value. Escaping a literal comma in a list value with such an expression now needs twice as
+  many backslashes as before.
+- HTTP: the semicolon (`;`) is no longer treated as a query parameter delimiter.
 - Azure Key Vault secrets manager (experimental): Nessie no longer uses the Quarkus Azure Key Vault
   extension, which does not support Quarkus 4, and builds the Key Vault client itself. Credentials
   are still obtained via Azure's `DefaultAzureCredential`. The configuration properties were renamed:

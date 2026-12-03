@@ -57,7 +57,7 @@ public class OpenTelemetryConfigSourceInterceptor implements ConfigSourceInterce
     }
     // See io.quarkus.opentelemetry.runtime.exporter.otlp.OTelExporterRecorder.resolveEndpoint()
     // If *.traces.endpoint has its default value, *.endpoint is used instead.
-    if (tracesEndpoint.getValue().equals(OtlpExporterRuntimeConfig.DEFAULT_GRPC_BASE_URI)) {
+    if (tracesEndpoint.getValue().equals(OtlpExporterRuntimeConfig.DEFAULT_HTTP_BASE_URI)) {
       tracesEndpoint = context.proceed("quarkus.otel.exporter.otlp.endpoint");
     }
     if (isUserDefined(tracesEndpoint)) {

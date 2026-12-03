@@ -15,8 +15,6 @@
  */
 package org.projectnessie.server.rest;
 
-import com.fasterxml.jackson.core.exc.StreamReadException;
-import com.fasterxml.jackson.databind.DatabindException;
 import io.quarkus.resteasy.reactive.jackson.runtime.serialisers.FullyFeaturedServerJacksonMessageBodyReader;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.WebApplicationException;
@@ -30,6 +28,8 @@ import java.lang.reflect.Type;
 import org.projectnessie.error.ErrorCode;
 import org.projectnessie.error.NessieError;
 import org.projectnessie.services.rest.exceptions.BaseExceptionMapper;
+import tools.jackson.core.exc.StreamReadException;
+import tools.jackson.databind.DatabindException;
 
 /**
  * Maps a {@link WebApplicationException} to return a "proper" {@link NessieError} in the case when

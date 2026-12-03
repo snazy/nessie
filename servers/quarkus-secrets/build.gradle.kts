@@ -51,7 +51,7 @@ dependencies {
   implementation(quarkusExtension(project, "amazon-services"))
   implementation("io.quarkiverse.amazonservices:quarkus-amazon-secretsmanager")
 
-  implementation(quarkusExtension(project, "google-cloud-services"))
+  implementation(platform(libs.quarkus.google.cloud.services.bom))
   implementation("io.quarkiverse.googlecloudservices:quarkus-google-cloud-secret-manager")
 
   implementation(libs.quarkus.vault)
