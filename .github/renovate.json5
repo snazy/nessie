@@ -149,6 +149,17 @@
       platformAutomerge: true,
     },
 
+    // Quarkus 3 quarkus-arc for the Java 17 object-storage-mock, Quarkus 4 requires Java 21
+    {
+      matchManagers: [
+        'gradle',
+      ],
+      matchPackageNames: [
+        'io.quarkus:quarkus-arc',
+      ],
+      allowedVersions: '<4',
+    },
+
     // Trino specials
     {
       matchManagers: [

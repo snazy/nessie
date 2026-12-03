@@ -15,7 +15,6 @@
  */
 package org.projectnessie.events.ri.messaging.kafka.json;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.enterprise.inject.spi.CDI;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.header.Header;
@@ -26,6 +25,7 @@ import org.projectnessie.model.NessieConfiguration;
 import org.projectnessie.model.ser.Views;
 import org.projectnessie.model.ser.Views.V1;
 import org.projectnessie.model.ser.Views.V2;
+import tools.jackson.databind.ObjectMapper;
 
 public class KafkaJsonEventSerialization {
 
@@ -106,7 +106,7 @@ public class KafkaJsonEventSerialization {
               default ->
                   throw new IllegalArgumentException("Unsupported API version: " + apiVersion);
             };
-        return objectMapper.readerWithView(view).readValue(data, Event.class);
+        return objectMapper.readerWithView(view).forType(Event.class).readValue(data);
       } catch (Exception e) {
         throw new SerializationException("Error deserializing JSON message", e);
       }

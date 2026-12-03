@@ -66,7 +66,7 @@ dependencies {
   implementation("software.amazon.awssdk:apache-client") {
     exclude("commons-logging", "commons-logging")
   }
-  implementation(quarkusExtension(project, "google-cloud-services"))
+  implementation(platform(libs.quarkus.google.cloud.services.bom))
   implementation("io.quarkiverse.googlecloudservices:quarkus-google-cloud-bigtable")
   implementation(quarkusExtension(project, "cassandra"))
   implementation(enforcedPlatform(libs.cassandra.driver.bom))

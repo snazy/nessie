@@ -18,7 +18,9 @@ package org.projectnessie.nessie.docgen;
 import static java.util.Arrays.asList;
 
 import io.smallrye.config.ConfigMapping;
+import io.smallrye.config.ConfigMappingHandler.ConfigMappingInterfaceHandler;
 import io.smallrye.config.ConfigMappingInterface;
+import io.smallrye.config.ConfigMappingLoader;
 import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Deque;
@@ -51,6 +53,18 @@ public class SmallRyeConfigs {
 
   Collection<SmallRyeConfigMappingInfo> configMappingInfos() {
     return configMappingInfos.values();
+  }
+
+  static ConfigMappingInterface configMappingInterface(Class<?> clazz) {
+    return ConfigMappingLoader.getGeneratedConfigClasses(
+            clazz, ConfigMappingInterfaceHandler.CONFIG_MAPPING)
+        .stream()
+        .filter(ConfigMappingInterface.class::isInstance)
+        .map(ConfigMappingInterface.class::cast)
+        .filter(c -> c.getInterfaceType() == clazz)
+        .findFirst()
+        .orElseThrow(
+            () -> new IllegalArgumentException("Not a config mapping interface: " + clazz));
   }
 
   static String concatWithDot(String s1, String s2) {
@@ -111,7 +125,7 @@ public class SmallRyeConfigs {
 
               clazz = loadClass(className);
               try {
-                configMappingInterface = ConfigMappingInterface.getConfigurationInterface(clazz);
+                configMappingInterface = configMappingInterface(clazz);
               } catch (RuntimeException ex) {
                 throw new RuntimeException("Failed to process mapped " + clazz, ex);
               }
@@ -124,7 +138,7 @@ public class SmallRyeConfigs {
               }
               clazz = loadClass(className);
               try {
-                configMappingInterface = ConfigMappingInterface.getConfigurationInterface(clazz);
+                configMappingInterface = configMappingInterface(clazz);
               } catch (RuntimeException ex) {
                 throw new RuntimeException("Failed to process implicitly added " + clazz, ex);
               }
