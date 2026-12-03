@@ -68,6 +68,8 @@ dependencyResolutionManagement {
     if (providers.systemProperty("withMavenLocal").map(String::toBoolean).getOrElse(false)) {
       mavenLocal()
     }
+    // TEMPORARY - DO NOT MERGE: locally built quarkus-google-cloud-services 3.0.0-SNAPSHOT
+    mavenLocal { content { includeGroup("io.quarkiverse.googlecloudservices") } }
     mavenCentral()
     gradlePluginPortal()
     if (providers.systemProperty("withApacheSnapshots").map(String::toBoolean).getOrElse(false)) {
